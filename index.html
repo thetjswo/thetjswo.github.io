@@ -129,6 +129,7 @@ a.tile:hover,a.tile:focus-visible{border-color:var(--blue);transform:translateY(
 .pb h3{font-size:clamp(19px,1.8vw,22px);font-weight:700;letter-spacing:-.02em;margin-bottom:18px}
 .pb h3+p,.pb .txt{color:var(--mute);margin-bottom:18px}
 .pb .gap{margin-top:44px}
+.pb2{margin-top:56px}
 @media(max-width:880px){.pb{grid-template-columns:1fr}}
 
 .flow{position:relative;display:grid;gap:0}
@@ -518,7 +519,6 @@ dialog li small{display:block;color:var(--mute);font-size:13px}
 </ul>
 <h3 class="gap">9가지 콘텐츠</h3>
 <div class="tags"><span>전시물 AR 콘텐츠</span><span>오디오북</span><span>그림으로 만드는 AR</span><span>미니게임</span><span>도슨트와 사진 찍기</span><span>OX 퀴즈</span><span>전시물 영상 콘텐츠</span><span>나를 닮은 AI 도슨트</span><span>AR 책 보기</span></div>
-<div class="flow gap" id="f-docent"><div class="fs"><p class="q"><b>문제</b> · 관람객의 나이와 상관없이 같은 설명을 들음</p><p class="a">연령대별 콘텐츠 묶음 설계</p><p class="r">아이도 어른도 자기 눈높이의 설명</p></div><div class="fs"><p class="q"><b>문제</b> · 공간을 따라 걸어도 설명은 따로 찾아야 함</p><p class="a">관람 동선에 맞춰 9가지 콘텐츠를 공간에 배치</p><p class="r">걷는 순서대로 다음 콘텐츠를 만남</p></div></div>
 </div>
 <div>
 <span class="k-h">처음 정의가 틀렸던 지점</span>
@@ -537,7 +537,16 @@ dialog li small{display:block;color:var(--mute);font-size:13px}
 <ul class="l">
 <li>가장 어려웠던 부분은 관람객이 자기와 닮았다고 느끼는 도슨트 생성. 얼굴을 그대로 쓰지 않고 캐릭터로 바꾼 뒤 도슨트 얼굴과 합성하는 방식으로 해결</li>
 </ul>
-<span class="k-h" style="margin-top:44px">운영하며 추적한 이슈</span>
+</div>
+</div>
+<div class="pb pb2">
+<div>
+<span class="k-h">설계에서 먼저 막은 불편</span>
+<h3>관람객이 겪을 불편을 미리</h3>
+<div class="flow" id="f-docent"><div class="fs"><p class="q"><b>문제</b> · 관람객의 나이와 상관없이 같은 설명을 들음</p><p class="a">연령대별 콘텐츠 묶음 설계</p><p class="r">아이도 어른도 자기 눈높이의 설명</p></div><div class="fs"><p class="q"><b>문제</b> · 공간을 따라 걸어도 설명은 따로 찾아야 함</p><p class="a">관람 동선에 맞춰 9가지 콘텐츠를 공간에 배치</p><p class="r">걷는 순서대로 다음 콘텐츠를 만남</p></div></div>
+</div>
+<div>
+<span class="k-h">운영하며 추적한 이슈</span>
 <h3>현장에서 드러난 문제</h3>
 <div class="flow" id="f-docent-ops"><div class="fs"><p class="q"><b>문제</b> · 현장 네트워크가 예상보다 느림</p><p class="a">박물관 현장에 전용 와이파이 공유기 설치 결정</p><p class="r">키오스크와 모바일 콘텐츠가 현장 망에 막히지 않도록</p></div><div class="fs"><p class="q"><b>문제</b> · 전시물 AR 콘텐츠의 디테일이 떨어진다는 박물관 피드백</p><p class="a">피드백을 받은 전시물의 AR 콘텐츠를 다시 생성</p><p class="r">지적된 전시물부터 품질 보완</p></div></div>
 </div>
