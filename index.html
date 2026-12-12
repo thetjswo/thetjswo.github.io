@@ -106,9 +106,9 @@ a.tile:hover,a.tile:focus-visible{border-color:var(--blue);transform:translateY(
 .tags span{font-size:13.5px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
 .jr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;margin:18px 0 4px}
 .jr ol{list-style:none;margin:0;padding:0;display:grid;gap:8px;align-content:start}
-.jr li{position:relative;padding-left:30px;font-size:14.5px;line-height:1.5}
+.jr li{white-space:nowrap;position:relative;padding-left:30px;font-size:14.5px;line-height:1.5}
 .jr li::before{content:attr(data-n);position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;border:1px solid var(--blue);color:var(--blue);font-size:11.5px;font-weight:600;display:grid;place-items:center}
-@media(max-width:540px){.jr{grid-template-columns:1fr}}
+@media(max-width:540px){.jr{grid-template-columns:1fr}.jr li{white-space:normal}}
 .tags span.c{border-color:var(--blue);color:var(--blue)}
 .bdg{display:grid;gap:10px}
 .b{position:relative;display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 20px 16px 22px;overflow:hidden;transition:border-color .6s}
@@ -507,11 +507,12 @@ dialog li small{display:block;color:var(--mute);font-size:13px}
 </ol><ol start="5">
 <li data-n="5">성향에 맞는 보조 캐릭터 추천</li>
 <li data-n="6">QR로 모바일에서 이어받기</li>
-<li data-n="7">전시물을 따라 콘텐츠 소비, 스탬프 획득</li>
-<li data-n="8">나만의 도슨트와 얼굴로 만든 탐방카드 발급</li>
+<li data-n="7">전시물을 돌며 콘텐츠·스탬프</li>
+<li data-n="8">기념 탐방카드 발급</li>
 </ol></div>
 <ul class="l">
 <li>관람객 얼굴을 캐릭터로 바꿔 도슨트 얼굴과 합성, 얼굴 사진은 도슨트 이용 종료 시 삭제</li>
+<li>관람을 마치면 나만의 도슨트와 관람객 얼굴로 만든 기념 탐방카드 발급</li>
 <li>연령·성별 판별 결과와 성향 설문으로 콘텐츠 눈높이와 보조 캐릭터를 맞춤</li>
 <li>콘텐츠 소비를 계기로, 현재 위치에서 가장 가깝고 사람이 덜 몰린 전시물을 추천하는 동선 에이전트 설계</li>
 </ul>
