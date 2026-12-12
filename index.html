@@ -239,8 +239,10 @@ dialog .hd button{background:none;border:1px solid var(--line);color:var(--ink);
 dialog h5{margin:16px 20px 6px;font-size:13.5px;color:var(--blue)}
 dialog ul{list-style:none;margin:0;padding:0 20px 8px}
 dialog li{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
-dialog li i{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line)}
-dialog li.got i{background:var(--blue);border-color:var(--blue)}
+dialog li i{flex:none;width:20px;height:20px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center}
+dialog li i svg{width:11px;height:11px;stroke:transparent}
+dialog li.got i{border-color:var(--blue)}
+dialog li.got i svg{stroke:var(--blue)}
 dialog li:not(.got){color:var(--mute)}
 dialog li small{display:block;color:var(--mute);font-size:13px}
 </style>
@@ -630,7 +632,7 @@ $('tree').innerHTML=tree.map(t=>`<div class="box"><h4>${t[0]}</h4><p>${t[1]}</p>
 /* key outcomes */
 const bs=[...document.querySelectorAll('.b')];const got=new Set();let st={};try{st=JSON.parse(localStorage.getItem('lsj-ko')||'{}')}catch(e){}
 $('achT').textContent=bs.length;
-const list=()=>{const gs=[...new Set(bs.map(b=>b.dataset.g))];$('achL').innerHTML=gs.map(g=>`<h5>${g}</h5><ul>${bs.filter(b=>b.dataset.g===g).map(b=>{const h=got.has(b.dataset.t);return `<li class="${h?'got':''}"><i></i><div>${b.dataset.t}<small>${b.dataset.d}</small></div></li>`}).join('')}</ul>`).join('');$('achN').textContent=got.size};
+const list=()=>{const gs=[...new Set(bs.map(b=>b.dataset.g))];$('achL').innerHTML=gs.map(g=>`<h5>${g}</h5><ul>${bs.filter(b=>b.dataset.g===g).map(b=>{const h=got.has(b.dataset.t);return `<li class="${h?'got':''}"><i>${CK}</i><div>${b.dataset.t}<small>${b.dataset.d}</small></div></li>`}).join('')}</ul>`).join('');$('achN').textContent=got.size};
 let q=[],busy=false;
 const pop=()=>{if(busy||!q.length)return;busy=true;$('toastT').textContent=q.shift();$('toast').classList.add('on');setTimeout(()=>{$('toast').classList.remove('on');setTimeout(()=>{busy=false;pop()},450)},1600)};
 const mark=(b,quiet)=>{const k=b.dataset.t;if(got.has(k))return;got.add(k);b.classList.add('got');st[k]=1;try{localStorage.setItem('lsj-ko',JSON.stringify(st))}catch(e){}if(!quiet){q.push(k);pop()}list()};
