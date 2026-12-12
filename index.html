@@ -351,7 +351,8 @@ dialog li small{display:block;color:var(--mute);font-size:13px}
 <div><h3><span>01</span>현장에서 문제를 다시 정의합니다</h3><ul>
 <li><a href="#aman">AMAN</a> · “검수 휴먼에러를 줄이는 모델” 요청을 현장 확인 후 검수 절차 전체의 문제로 재정의</li>
 <li><a href="#artiknowledge">ArtiKnowledge</a> · “문단으로 잘라 검색하면 된다”는 가정이 틀린 것을 테스트로 확인하고 근거 단위(Claim)로 재설계</li>
-<li><a href="#docent">말랑도슨트</a> · 어린이용 도슨트 요구를, 관람객 누구나 자기 눈높이로 공간을 즐기는 경험으로 재정의</li></ul></div>
+<li><a href="#docent">말랑도슨트</a> · 어린이용 도슨트 요구를, 관람객 누구나 자기 눈높이로 공간을 즐기는 경험으로 재정의</li>
+<li><a href="#costzero">CostzeroAI</a> · 정해지지 않았던 주 사용자를 협업사의 실제 영업 반응으로 기업보험설계사로 확정</li></ul></div>
 <div><h3><span>02</span>고객의 제약 안에서 AI 시스템을 설계합니다</h3><ul>
 <li><a href="#artiknowledge">ArtiKnowledge</a> · 내부 문서의 외부 유출 금지, GPU 1대라는 조건에서 DB·백엔드·AI를 모두 올리고 합의한 검수 기준 전 항목 통과</li>
 <li><a href="#aman">AMAN</a> · 작업장 안에서만 도는 온프레미스 환경, 작업장마다 다른 조명과 촬영 각도를 전제로 설계</li></ul></div>
@@ -555,15 +556,56 @@ dialog li small{display:block;color:var(--mute);font-size:13px}
 
 <!-- CostzeroAI -->
 <section class="sec pad proj soft" id="costzero"><div class="w">
+<div class="ph">
+<div>
 <p class="eye">프로젝트 05 · CostzeroAI · 개발 완료, 출시 전</p>
-<h2 class="h2">기업의 비용을 분석하고, 받을 수 있는 지원을 찾아주는 서비스</h2>
-<p class="lead">기업이 사용한 비용 분석, 사업 공고 찾기, 동종업계와 비교한 리포트를 제공하는 서비스입니다. ArtiKnowledge의 엔진을 그대로 가져와 챗봇을 만들었습니다.</p>
+<h2>영업할 기업의 재무를 27초 만에 보고서로</h2>
+<p class="meta">2026.10 ~ 2026.12 · 아키텍처·DB 설계, 백엔드·AI 개발</p>
+<p class="lead">기업의 재무 상태와 비용 구조를 동종업계와 비교해 분석하고, 받을 수 있는 사업 공고를 찾아 리포트로 제공하는 서비스입니다. ArtiKnowledge의 엔진을 가져와 내 기업의 분석 결과와 현황에 답하는 챗봇도 만들었습니다.</p>
+<div class="tags"><span>재무 분석 규칙 엔진</span><span>공공 OpenAPI</span><span>RAG 챗봇</span><span>MSA</span></div>
+</div>
+<div class="bdg" data-g="CostzeroAI"></div>
+</div>
 <div class="ctx">
-<div><small>고객</small><p>비용 구조와 지원 사업을 파악하고 싶은 기업</p></div>
-<div><small>문제</small><p>어디에 비용이 쓰이는지, 받을 수 있는 사업 공고는 무엇인지, 동종업계와 비교해 어떤지 한 번에 알기 어려움</p></div>
-<div><small>재사용</small><p>공공기관용으로 만든 ArtiKnowledge의 문서 지식화·검색·답변 엔진을 챗봇에 그대로 사용</p></div>
+<div><small>고객</small><p>영업할 기업의 보고서가 필요한 기업보험설계사(주 고객), 그리고 자기 회사의 재무 상태를 한눈에 보고 싶은 기업 CEO</p></div>
+<div><small>문제</small><p>설계사는 영업할 기업의 재무 상태를 근거로 제안하기 어렵고, CEO는 직원에게 묻거나 일일이 찾아보지 않으면 현 재무 상태를 알기 어려움</p></div>
+<div><small>제약</small><p>재무 데이터는 유료 API, 공고는 공공 OpenAPI에 의존. 금융 비전문가도 읽을 수 있어야 하고, 같은 데이터에는 늘 같은 판정이 나와야 함</p></div>
 </div>
 <figure class="arch" id="a-costzero"></figure>
+<div class="pb">
+<div>
+<span class="k-h">어떻게 풀었나</span>
+<h3>판정은 계산 규칙으로</h3>
+<ul class="l">
+<li>연도별 매출, 영업이익률, 매출 연평균 성장률, 판관비 계정별 금액과 매출 대비 비율, 현금흐름 계산</li>
+<li>같은 회계연도끼리 경쟁사와 계정별 비율 차이와 상대비율 계산, 경쟁사 평균이 0 이하이면 비교 불가로 처리</li>
+<li>계정별로 경쟁사 수준까지 줄였을 때의 절감액과 그 합계 산출</li>
+<li>경쟁사보다 비율이 높은 계정 중 상위 7개를 개선 우선순위로 뽑아 현실적 절감액 산출</li>
+<li>절감액과 영업이익률 영향을 묶어 개선 시나리오 생성</li>
+<li>비용 등급 A~F, 현금흐름 품질(영업현금흐름 ÷ 영업이익), 유동성 건전성, 매출·이익 추세 판정</li>
+</ul>
+<h3 class="gap">해석은 AI로</h3>
+<ul class="l">
+<li>규칙으로 정해진 숫자와 판정을 AI가 문장으로 풀어 쓰고, 계정별 검토 포인트를 함께 제시</li>
+<li>분석 결과를 팟캐스트 콘텐츠로 생성</li>
+<li>ArtiKnowledge 엔진을 재사용해 내 기업의 분석 결과와 현황에 답하는 챗봇 구축</li>
+</ul>
+</div>
+<div>
+<span class="k-h">처음 정의가 틀렸던 지점</span>
+<h3>누구를 위한 보고서인가</h3>
+<div class="redef">
+<div><small>처음 생각</small>기업 누구나 쓰는 비용 분석 서비스</div>
+<div><small>발견</small>주 사용자가 정해지지 않아 기획이 흔들림. MOU 협업사 대표가 프로토타입으로 영업을 다니며 실제 반응 확인</div>
+<div><small>다시 정의</small>기업보험설계사가 영업할 기업의 보고서를 만드는 도구로 1차 고객 확정</div>
+</div>
+<span class="k-h" style="margin-top:44px">어려웠던 점</span>
+<h3>엔지니어가 재무 용어를 익히기까지</h3>
+<ul class="l">
+<li>판관비, 계정 같은 재무 용어와 계산식을 익혀, 사람마다 달라질 수 있는 판단을 정해진 규칙으로 옮김</li>
+</ul>
+</div>
+</div>
 </div></section>
 
 <section class="sec pad proj" id="reuse"><div class="w">
@@ -627,6 +669,13 @@ const B={
 ["MSA 아키텍처 설계","도슨트·콘텐츠·동선 관리·사용자·관리자 등 13개 서비스로 분리","13개"],
 ["운영 첫 달 이용자 확보","박물관 1곳, 1개월 이용자 671명","671명"],
 ["관람객 누구나 공간을 즐기도록 재정의","어린이만이 아니라 관람객마다 자기 눈높이로 공간을 즐기는 경험으로","전 연령"]],
+"CostzeroAI":[
+["접수 중인 사업 공고 수집","나라장터·조달청 등 공공 OpenAPI 연동","634+건"],
+["업종 분석 지원","한국표준산업분류(KSIC) 세세분류 기준","1,205개"],
+["기업 재무 데이터 확보","약 400여 기업, 지속 추가","400여 곳"],
+["재무 분석 리포트 생성","경쟁사 비교·절감 시나리오 포함","27초 이내"],
+["팟캐스트 콘텐츠 생성","분석 결과를 음성 콘텐츠로, 평균","4분"],
+["MSA 아키텍처 설계","게이트웨이·데이터 수집·기업 분석·보고서·공고·콘텐츠 서비스와 AI 서버 분리","MSA"]],
 "AMAN":[
 ["프로젝트 설계안 고객사 피칭·승인","검수 절차 전체를 하나의 시스템으로","승인"],
 ["성과 보고회 진행","고객사 대상 결과 보고","보고회"],
@@ -708,10 +757,12 @@ aman:{env:"온프레미스 · 작업장 내부망",cnt:"7개 서비스",us:["작
  ai:[["객체 탐지 · OCR","부품 분류 · 이상탐지"],"전처리 → 추론 → 후처리"],
  st:["이미지 저장소","DB (로그 · 이력 · 진행 상태)"],
  why:"<b>작업장 내부망 안에서만</b> 동작하고, 검사 종류별로 서비스와 큐를 나눠 검사 항목을 추가해도 기존 검사에 영향을 주지 않게 설계"},
-costzero:{env:"",cnt:"",us:["사용자 웹","관리자 웹"],
+costzero:{env:"클라우드",cnt:"",us:["사용자 웹","관리자 웹"],
  be:[["게이트웨이","기업 · 공고 데이터 수집","기업 분석","분석 보고서 관리","공고 조회","콘텐츠 관리"]],
  q:[["사용자 요청별 큐"]],
- ai:[["기업 분석 결과 생성","리포트 생성","콘텐츠 생성"]]}};
+ ai:[["기업 분석 결과 생성","리포트 생성","팟캐스트 콘텐츠 생성"]],
+ st:["관계형 DB","오브젝트 스토리지"],
+ why:"<b>판정은 규칙이, 해석은 AI가</b> 비용 등급·현금흐름 품질 같은 판정은 정해진 계산 규칙으로 내고, AI는 숫자를 문장으로 풀어 쓰는 역할만 맡겨 같은 데이터에 늘 같은 결론이 나오게 설계"}};
 const it=x=>typeof x==='string'?`<span>${x}</span>`:`<div class="gp"><b>${x.g}</b>${x.c.map(y=>`<span>${y}</span>`).join('')}</div>`;
 const nd=(c,t,d)=>`<div class="nd ${c}"><div class="nh"><svg viewBox="0 0 24 24">${IC[c]}</svg>${t}</div>${d[0].map(it).join('')}${d[1]?`<em>${d[1]}</em>`:''}</div>`;
 Object.entries(A).forEach(([k,a])=>{const inner=[nd('be','BE 서버',a.be),a.q&&nd('q','메시지 큐',a.q),nd('ai','AI 서버',a.ai)].filter(Boolean).join(LN);
