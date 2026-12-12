@@ -104,6 +104,10 @@ a.tile:hover,a.tile:focus-visible{border-color:var(--blue);transform:translateY(
 .meta{color:var(--mute);font-size:15px;margin-top:16px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .tags span{font-size:13.5px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
+.jr{list-style:none;margin:18px 0 4px;padding:0;counter-reset:jr;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px}
+.jr li{counter-increment:jr;position:relative;padding-left:30px;font-size:14.5px;line-height:1.5}
+.jr li::before{content:counter(jr);position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;border:1px solid var(--blue);color:var(--blue);font-size:11.5px;font-weight:600;display:grid;place-items:center}
+@media(max-width:540px){.jr{grid-template-columns:1fr}}
 .tags span.c{border-color:var(--blue);color:var(--blue)}
 .bdg{display:grid;gap:10px}
 .b{position:relative;display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 20px 16px 22px;overflow:hidden;transition:border-color .6s}
@@ -387,7 +391,7 @@ dialog li small{display:block;color:var(--mute);font-size:13px}
 <div>
 <p class="eye">대표 프로젝트 01 · bookar.ai · 운영 중</p>
 <h2>종이책을 AR, 오디오북, 번역, 퀴즈, 노래로</h2>
-<p class="meta">2026.04 ~ 2026.10 · 백엔드와 AI 생성 파이프라인 설계·구현</p>
+<p class="meta">2026.04 ~ 2026.10 · 아키텍처 설계, 백엔드와 AI 생성 파이프라인 구현</p>
 <p class="lead">종이책을 AR, 오디오북, 번역, 퀴즈, 노래 콘텐츠로 소비할 수 있는 서비스입니다. 4개국 8개 기관에서 운영 중입니다.</p>
 <p class="meta"><a href="https://bookar.ai" style="color:var(--blue);font-weight:600;text-decoration:none">bookar.ai 바로가기 ↗</a></p>
 <div class="tags"><span>Spring MSA 16개</span><span>FastAPI 워커</span><span>Redis 큐</span><span>AI 캐스케이드</span></div>
@@ -436,7 +440,7 @@ dialog li small{display:block;color:var(--mute);font-size:13px}
 <div>
 <p class="eye">대표 프로젝트 02 · ArtiKnowledge · 공공기관 도입</p>
 <h2>문서를 밖으로 내보내지 않고, GPU 한 대로 근거를 대는 답변</h2>
-<p class="meta">2026.07 ~ 2026.11 · 제품·기술 리드 · 온프레미스 RAG·지식그래프 질의응답 솔루션</p>
+<p class="meta">2026.07 ~ 2026.11 · 제품·기술 리드, 아키텍처 설계 · 온프레미스 RAG·지식그래프 질의응답 솔루션</p>
 <p class="lead">기관 직원과 정책 포털 이용자가 기관 문서를 근거와 함께 찾아 쓰게 하는 솔루션입니다. 직접 설계한 구조를 기관 직원들 앞에서 피칭했고, 합의한 검수 시험 기준을 모두 충족했습니다.</p>
 <div class="tags"><span>RAG</span><span>Knowledge Graph</span><span>온프레미스</span><span>MSA 7개</span></div>
 </div>
@@ -478,8 +482,8 @@ dialog li small{display:block;color:var(--mute);font-size:13px}
 <div>
 <p class="eye">대표 프로젝트 03 · 나만의 AI 말랑도슨트 · 운영 중</p>
 <h2>관람 동선을 따라 열리는 나만의 도슨트</h2>
-<p class="meta">2026.10 ~ 2026.11 · DB 설계, 백엔드·AI 개발</p>
-<p class="lead">박물관 공간 기반 초개인화 AI 도슨트입니다. 연령대별 콘텐츠를 관람 동선에 따라 9가지 콘텐츠로 소비하는 서비스로, 첫 박물관에서 한 달 동안 671명이 이용했습니다.</p>
+<p class="meta">2026.10 ~ 2026.11 · 아키텍처·DB 설계, 백엔드·AI 개발</p>
+<p class="lead">박물관 공간 기반 초개인화 AI 도슨트입니다. 관람객의 얼굴로 나를 닮은 도슨트를 만들고, 관람 동선을 따라 9가지 콘텐츠를 즐긴 뒤 기념 탐방카드를 받는 서비스로, 첫 박물관에서 한 달 동안 671명이 이용했습니다.</p>
 <div class="tags"><span>설정 기반 운영</span><span>Redis MQ</span><span>MSA 13개</span></div>
 </div>
 <div class="bdg" data-g="나만의 AI 말랑도슨트"><div class="b box got" data-t="초개인화 AI 도슨트 서비스 설계" data-d="연령대별 콘텐츠를 관람 동선에 따라 소비" data-g="나만의 AI 말랑도슨트"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l5 5 9-10"></path></svg></span><div><h4>초개인화 AI 도슨트 서비스 설계</h4><p>연령대별 콘텐츠를 관람 동선에 따라 소비</p></div><span class="num">9가지</span></div><div class="b box got" data-t="MSA 아키텍처 설계" data-d="도슨트·콘텐츠·동선 관리·사용자·관리자 등 13개 서비스로 분리" data-g="나만의 AI 말랑도슨트"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l5 5 9-10"></path></svg></span><div><h4>MSA 아키텍처 설계</h4><p>도슨트·콘텐츠·동선 관리·사용자·관리자 등 13개 서비스로 분리</p></div><span class="num">13개</span></div><div class="b box got" data-t="운영 첫 달 이용자 확보" data-d="박물관 1곳, 1개월 이용자 671명" data-g="나만의 AI 말랑도슨트"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l5 5 9-10"></path></svg></span><div><h4>운영 첫 달 이용자 확보</h4><p>박물관 1곳, 1개월 이용자 671명</p></div><span class="num">671명</span></div><div class="b box got" data-t="관람객 누구나 공간을 즐기도록 재정의" data-d="어린이만이 아니라 관람객마다 자기 눈높이로 공간을 즐기는 경험으로" data-g="나만의 AI 말랑도슨트"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l5 5 9-10"></path></svg></span><div><h4>관람객 누구나 공간을 즐기도록 재정의</h4><p>어린이만이 아니라 관람객마다 자기 눈높이로 공간을 즐기는 경험으로</p></div><span class="num">전 연령</span></div></div>
@@ -494,7 +498,24 @@ dialog li small{display:block;color:var(--mute);font-size:13px}
 <div>
 <span class="k-h">어떻게 풀었나</span>
 <h3>관람객의 경험부터</h3>
-<div class="flow" id="f-docent"><div class="fs"><p class="q"><b>문제</b> · 관람객의 나이와 상관없이 같은 설명을 들음</p><p class="a">연령대별 콘텐츠 묶음 설계</p><p class="r">아이도 어른도 자기 눈높이의 설명</p></div><div class="fs"><p class="q"><b>문제</b> · 공간을 따라 걸어도 설명은 따로 찾아야 함</p><p class="a">관람 동선에 맞춰 9가지 콘텐츠를 공간에 배치</p><p class="r">걷는 순서대로 다음 콘텐츠를 만남</p></div></div>
+<ol class="jr">
+<li>키오스크에서 얼굴 촬영</li>
+<li>연령·성별 판별</li>
+<li>나를 닮은 도슨트 생성</li>
+<li>성향 설문</li>
+<li>성향에 맞는 보조 캐릭터 추천</li>
+<li>QR로 모바일에서 이어받기</li>
+<li>전시물을 따라 콘텐츠 소비, 스탬프 획득</li>
+<li>나만의 도슨트와 얼굴로 만든 탐방카드 발급</li>
+</ol>
+<ul class="l">
+<li>관람객 얼굴을 캐릭터로 바꿔 도슨트 얼굴과 합성, 얼굴 사진은 도슨트 이용 종료 시 삭제</li>
+<li>연령·성별 판별 결과와 성향 설문으로 콘텐츠 눈높이와 보조 캐릭터를 맞춤</li>
+<li>콘텐츠 소비를 계기로, 현재 위치에서 가장 가깝고 사람이 덜 몰린 전시물을 추천하는 동선 에이전트 설계</li>
+</ul>
+<h3 class="gap">9가지 콘텐츠</h3>
+<div class="tags"><span>전시물 AR 콘텐츠</span><span>오디오북</span><span>그림으로 만드는 AR</span><span>미니게임</span><span>도슨트와 사진 찍기</span><span>OX 퀴즈</span><span>전시물 영상 콘텐츠</span><span>나를 닮은 AI 도슨트</span><span>AR 책 보기</span></div>
+<div class="flow gap" id="f-docent"><div class="fs"><p class="q"><b>문제</b> · 관람객의 나이와 상관없이 같은 설명을 들음</p><p class="a">연령대별 콘텐츠 묶음 설계</p><p class="r">아이도 어른도 자기 눈높이의 설명</p></div><div class="fs"><p class="q"><b>문제</b> · 공간을 따라 걸어도 설명은 따로 찾아야 함</p><p class="a">관람 동선에 맞춰 9가지 콘텐츠를 공간에 배치</p><p class="r">걷는 순서대로 다음 콘텐츠를 만남</p></div></div>
 </div>
 <div>
 <span class="k-h">처음 정의가 틀렸던 지점</span>
@@ -508,6 +529,14 @@ dialog li small{display:block;color:var(--mute);font-size:13px}
 <li>서비스 로직은 공통으로, 공간마다 다른 이미지·3D 오브젝트·콘텐츠 구성은 설정과 리소스 추가만으로 대응</li>
 <li>백엔드와 AI 서버는 메시지 큐로 비동기 연결</li>
 </ul>
+<span class="k-h" style="margin-top:44px">어려웠던 점</span>
+<h3>나와 닮았다고 느끼는 도슨트</h3>
+<ul class="l">
+<li>가장 어려웠던 부분은 관람객이 자기와 닮았다고 느끼는 도슨트 생성. 얼굴을 그대로 쓰지 않고 캐릭터로 바꾼 뒤 도슨트 얼굴과 합성하는 방식으로 해결</li>
+</ul>
+<span class="k-h" style="margin-top:44px">운영하며 추적한 이슈</span>
+<h3>현장에서 드러난 문제</h3>
+<div class="flow" id="f-docent-ops"><div class="fs"><p class="q"><b>문제</b> · 현장 네트워크가 예상보다 느림</p><p class="a">박물관 현장에 전용 와이파이 공유기 설치 결정</p><p class="r">키오스크와 모바일 콘텐츠가 현장 망에 막히지 않도록</p></div><div class="fs"><p class="q"><b>문제</b> · 전시물 AR 콘텐츠의 디테일이 떨어진다는 박물관 피드백</p><p class="a">피드백을 받은 전시물의 AR 콘텐츠를 다시 생성</p><p class="r">지적된 전시물부터 품질 보완</p></div></div>
 </div>
 </div>
 </div></section>
@@ -713,6 +742,9 @@ flow('f-ak',[
 flow('f-docent',[
 ["<b>문제</b> · 관람객의 나이와 상관없이 같은 설명을 들음","연령대별 콘텐츠 묶음 설계","아이도 어른도 자기 눈높이의 설명"],
 ["<b>문제</b> · 공간을 따라 걸어도 설명은 따로 찾아야 함","관람 동선에 맞춰 9가지 콘텐츠를 공간에 배치","걷는 순서대로 다음 콘텐츠를 만남"]]);
+flow('f-docent-ops',[
+["<b>문제</b> · 현장 네트워크가 예상보다 느림","박물관 현장에 전용 와이파이 공유기 설치 결정","키오스크와 모바일 콘텐츠가 현장 망에 막히지 않도록"],
+["<b>문제</b> · 전시물 AR 콘텐츠의 디테일이 떨어진다는 박물관 피드백","피드백을 받은 전시물의 AR 콘텐츠를 다시 생성","지적된 전시물부터 품질 보완"]]);
 flow('f-aman',[
 ["<b>문제</b> · 작업자가 검수지 페이지를 직접 찾아 넘김","제품 사진으로 해당 검수지 페이지를 자동으로 찾음","사진 한 장으로 해당 검수지 찾기"],
 ["<b>문제</b> · 라벨을 눈으로 읽고 검수지와 대조","OCR로 라벨을 읽어 검수지와 자동 대조","눈으로 대조하다 나는 실수를 줄임"],
