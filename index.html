@@ -305,8 +305,8 @@ dialog li small{display:block;color:var(--mute);font-size:13px}
 <li><b>ArtiKnowledge</b> · “문단으로 잘라 검색하면 된다”는 가정이 틀린 것을 테스트로 확인하고 근거 단위(Claim)로 재설계 <a href="#artiknowledge">→</a></li>
 <li><b>말랑도슨트</b> · 어린이용 도슨트 요구를, 관람객 누구나 자기 눈높이로 공간을 즐기는 경험으로 재정의 <a href="#docent">→</a></li></ul></div>
 <div><h3><span>02</span>고객의 제약 안에서 AI 시스템을 설계합니다</h3><ul>
-<li><b>ArtiKnowledge</b> · 외부 AI API 금지, GPU 1대라는 조건에서 DB·백엔드·AI를 모두 올리고 합의한 검수 기준 전 항목 통과</li>
-<li><b>AMAN</b> · 공장 안에서만 도는 온프레미스 환경, 공장마다 다른 조명과 촬영 각도를 전제로 설계</li></ul></div>
+<li><b>ArtiKnowledge</b> · 내부 문서의 외부 유출 금지, GPU 1대라는 조건에서 DB·백엔드·AI를 모두 올리고 합의한 검수 기준 전 항목 통과</li>
+<li><b>AMAN</b> · 작업장 안에서만 도는 온프레미스 환경, 작업장마다 다른 조명과 촬영 각도를 전제로 설계</li></ul></div>
 <div><h3><span>03</span>운영 중 문제를 추적하고 고칩니다</h3><ul>
 <li><b>bookar.ai</b> · 생성이 멈추거나, 읽어주기가 끊기거나, 크레딧이 사라지는 문제를 하나씩 추적해 구조로 해결 <a href="#bookar">→</a></li>
 <li><b>ArtiKnowledge</b> · 대량 적재 중 관리자 화면이 멈추는 원인을 찾아 조회 방식 재설계</li></ul></div>
@@ -335,7 +335,8 @@ dialog li small{display:block;color:var(--mute);font-size:13px}
 <h2>종이책을 AR, 오디오북, 번역, 퀴즈, 노래로</h2>
 <p class="meta">2026.04 ~ 2026.10 · 백엔드와 AI 생성 파이프라인 설계·구현</p>
 <p class="lead">종이책을 AR, 오디오북, 번역, 퀴즈, 노래 콘텐츠로 소비할 수 있는 서비스입니다. 4개국 8개 기관에서 운영 중입니다.</p>
-<div class="tags"><span>Spring MSA</span><span>FastAPI 워커</span><span>Redis 큐</span><span>AI 캐스케이드</span></div>
+<p class="meta"><a href="https://bookar.ai" style="color:var(--blue);font-weight:600;text-decoration:none">bookar.ai 바로가기 ↗</a></p>
+<div class="tags"><span>Spring MSA 16개</span><span>FastAPI 워커</span><span>Redis 큐</span><span>AI 캐스케이드</span></div>
 </div>
 <div class="bdg" data-g="bookar.ai"></div>
 </div>
@@ -377,7 +378,7 @@ dialog li small{display:block;color:var(--mute);font-size:13px}
 <div class="ph">
 <div>
 <p class="eye">대표 프로젝트 02 · ArtiKnowledge · 공공기관 도입</p>
-<h2>외부 AI 없이, GPU 한 대로 근거를 대는 답변</h2>
+<h2>문서를 밖으로 내보내지 않고, GPU 한 대로 근거를 대는 답변</h2>
 <p class="meta">2026.07 ~ 2026.11 · 제품·기술 리드 · 온프레미스 RAG·지식그래프 질의응답 솔루션</p>
 <p class="lead">기관 직원과 정책 포털 이용자가 기관 문서를 근거와 함께 찾아 쓰게 하는 솔루션입니다. 직접 설계한 구조를 기관 직원들 앞에서 피칭했고, 합의한 검수 시험 기준을 모두 충족했습니다.</p>
 <div class="tags"><span>RAG</span><span>Knowledge Graph</span><span>온프레미스</span><span>MSA 7개</span></div>
@@ -387,7 +388,7 @@ dialog li small{display:block;color:var(--mute);font-size:13px}
 <div class="ctx">
 <div><small>고객</small><p>공공기관 직원과 정책 포털 이용자</p></div>
 <div><small>문제</small><p>게시글 약 35,000건과 첨부 문서 약 33,000건 속에서 필요한 내용을 근거와 함께 찾기 어려움</p></div>
-<div><small>제약</small><p>외부 AI API 사용 금지. GPU 1대 안에 DB·백엔드·AI를 모두 올려야 하고, 합의한 검수 기준을 통과해야 함</p></div>
+<div><small>제약</small><p>내부 문서의 외부 유출 금지. GPU 1대 안에 DB·백엔드·AI를 모두 올려야 하고, 합의한 검수 기준을 통과해야 함</p></div>
 </div>
 <div class="pb">
 <div>
@@ -423,7 +424,7 @@ dialog li small{display:block;color:var(--mute);font-size:13px}
 <h2>관람 동선을 따라 열리는 나만의 도슨트</h2>
 <p class="meta">2026.10 ~ 2026.11 · DB 설계, 백엔드·AI 개발</p>
 <p class="lead">박물관 공간 기반 초개인화 AI 도슨트입니다. 연령대별 콘텐츠를 관람 동선에 따라 9가지 콘텐츠로 소비하는 SaaS로, 첫 박물관에서 한 달 동안 671명이 이용했습니다.</p>
-<div class="tags"><span>SaaS</span><span>설정 기반 운영</span><span>Redis MQ</span><span>MSA</span></div>
+<div class="tags"><span>SaaS</span><span>설정 기반 운영</span><span>Redis MQ</span><span>MSA 13개</span></div>
 </div>
 <div class="bdg" data-g="나만의 AI 말랑도슨트"></div>
 </div>
@@ -462,14 +463,14 @@ dialog li small{display:block;color:var(--mute);font-size:13px}
 <h2>모델 하나가 아니라 검수 절차 전체의 문제</h2>
 <p class="meta">2026.01 ~ 현재 · 아키텍처 설계, AI 학습·서빙 구현, BE·FE 팀원 역할 분배와 리드</p>
 <p class="lead">제조기업 온프레미스 조립 공정 비전 검수 및 이상탐지 솔루션입니다. 설계안을 고객사 DX팀에 직접 피칭해 승인받았고 성과 보고회까지 진행했습니다.</p>
-<div class="tags"><span>Instance Segmentation</span><span>Anomaly Detection</span><span>OCR</span><span>온프레미스</span></div>
+<div class="tags"><span>Instance Segmentation</span><span>Anomaly Detection</span><span>OCR</span><span>온프레미스</span><span>MSA 7개</span></div>
 </div>
 <div class="bdg" data-g="AMAN"></div>
 </div>
 <div class="ctx">
 <div><small>고객</small><p>제조기업 고객사 DX팀과 조립 라인 작업자</p></div>
 <div><small>문제</small><p>작업자가 검수지를 찾고, 라벨을 대조하고, 부품을 눈으로 확인하면서 생기는 조립 검수 휴먼에러</p></div>
-<div><small>제약</small><p>공장 안에서만 도는 온프레미스 환경. 좁은 부품 간격, 작업자마다 다른 촬영 각도, 공장마다 다른 조명</p></div>
+<div><small>제약</small><p>작업장 안에서만 도는 온프레미스 환경. 좁은 부품 간격, 작업자마다 다른 촬영 각도, 작업장마다 다른 조명</p></div>
 </div>
 <div class="pb">
 <div>
@@ -550,7 +551,7 @@ const CK='<svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l5
 
 const prods=[
 ["01","bookar.ai","운영 중","종이책을 AR, 오디오북, 번역, 퀴즈, 노래 콘텐츠로 소비할 수 있는 서비스","#bookar"],
-["02","ArtiKnowledge","공공기관 도입","외부 AI 없이 온프레미스로 구축한 RAG·지식그래프 질의응답 솔루션","#artiknowledge"],
+["02","ArtiKnowledge","공공기관 도입","내부 문서를 밖으로 내보내지 않는 온프레미스 RAG·지식그래프 질의응답 솔루션","#artiknowledge"],
 ["03","나만의 AI 말랑도슨트","운영 중","박물관 공간 기반 초개인화 AI 도슨트. 관람 동선에 따라 9가지 콘텐츠로 소비하는 SaaS","#docent"],
 ["04","AMAN","성과 보고회 진행","제조기업 온프레미스 조립 공정 비전 검수 및 이상탐지 솔루션","#aman"]];
 $('mapL').innerHTML=prods.map(p=>`<a class="tile box" href="${p[4]}"><span class="no">${p[0]}</span><h3>${p[1]}</h3><span class="st">${p[2]}</span><p>${p[3]}</p><span class="go">자세히 보기 →</span></a>`).join('')+
@@ -560,7 +561,7 @@ const B={
 "bookar.ai":[
 ["4개국 8개 기관 도입","한국·인도·인도네시아·베트남의 학교·도서관·청소년 기관","8곳"],
 ["공인시험 개발목표 전 항목 초과 달성","페이지당 생성 3.16분(목표 10분), OCR 정확도 100%(목표 99%), AR 증강 지연 1.04초(목표 2초)","3/3"],
-["MSA 아키텍처 설계","백엔드 서비스와 AI 생성 워커를 분리하고 큐로 연결","MSA"],
+["MSA 아키텍처 설계","AR·노래·퀴즈·오디오북·결제·사용자·관리자 화면 등 16개 서비스로 분리","16개"],
 ["원클릭 콘텐츠 생성 파이프라인 개발","운영 기준 생성 성공률 96%, 책 한 페이지 평균 약 2분 37초","96%"],
 ["회사 개발 컨벤션 구축","bookar.ai를 기준으로 팀 전체가 따르는 개발 규칙 정립","표준"],
 ["어린이 그림 입력 가드레일 구축","ArtiSentinel, 규칙 40개·패턴 81개·5개 언어","5개 언어"],
@@ -574,12 +575,13 @@ const B={
 ["MSA 아키텍처 설계","질의응답·답변 생성·문서·지식화·수집·사용자·관리자 화면, 7개 서비스로 분리","7개"]],
 "나만의 AI 말랑도슨트":[
 ["초개인화 AI 도슨트 SaaS 설계","연령대별 콘텐츠를 관람 동선에 따라 소비","9가지"],
-["MSA 아키텍처 설계","백엔드와 AI 서버를 분리하고 메시지 큐로 비동기 연결","MSA"],
-["운영 첫 달 이용자 확보","박물관 1곳, 1개월","671명"],
+["MSA 아키텍처 설계","도슨트·콘텐츠·동선 관리·사용자·관리자 등 13개 서비스로 분리","13개"],
+["운영 첫 달 이용자 확보","박물관 1곳, 1개월 이용자 671명","671명"],
 ["관람객 누구나 공간을 즐기도록 재정의","어린이만이 아니라 관람객마다 자기 눈높이로 공간을 즐기는 경험으로","전 연령"]],
 "AMAN":[
 ["프로젝트 설계안 고객사 피칭·승인","검수 절차 전체를 하나의 시스템으로","승인"],
 ["성과 보고회 진행","고객사 대상 결과 보고","보고회"],
+["MSA 아키텍처 설계","조립 공정·작업 공정·사용자·관리자 등 7개 서비스로 분리","7개"],
 ["차수별 학습 전략 수립","학습 이미지 4,504장 → 1,157장","3차"],
 ["조립 부품 검출 정확도 향상","검출 mAP50 0.807 → 0.963","0.963"]]};
 document.querySelectorAll('.bdg').forEach(el=>{el.innerHTML=B[el.dataset.g].map(b=>`<div class="b box" data-t="${b[0]}" data-d="${b[1]}" data-g="${el.dataset.g}"><span class="ck">${CK}</span><div><h4>${b[0]}</h4><p>${b[1]}</p></div><span class="num">${b[2]}</span></div>`).join('')});
