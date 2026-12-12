@@ -314,10 +314,10 @@ dialog li small{display:block;color:var(--mute);font-size:13px}
 <div><h3><span>04</span>한 고객의 구축을 다음 고객의 자산으로 만듭니다</h3><ul>
 <li><a href="#artiknowledge">ArtiKnowledge</a> → <a href="#costzero">CostzeroAI</a> · 공공기관용으로 만든 엔진을 다른 서비스의 챗봇에 그대로 사용</li>
 <li><a href="#bookar">bookar.ai</a> · 이 프로젝트를 기준으로 회사 개발 컨벤션 구축</li>
-<li><a href="#reuse">공통</a> · 서비스 설정은 DB에 두고 CMS에서 관리해, 고객별 차이는 코드가 아닌 설정으로</li></ul></div>
+<li><a href="#reuse">공통</a> · 서비스 설정은 DB에 두고 CMS에서 관리해, 고객별 차이는 코드가 아닌 설정으로 관리</li></ul></div>
 <div><h3><span>05</span>고객 앞에서 설명하고 합의를 만듭니다</h3><ul>
 <li><a href="#artiknowledge">ArtiKnowledge</a> · 직접 설계한 구조를 기관 직원들 앞에서 피칭, 프로젝트 문서 27건 직접 작성</li>
-<li><a href="#aman">AMAN</a> · 고객사 DX팀에 설계안을 피칭해 승인, 성과 보고회 진행. 할 수 없는 검사는 처음부터 밝히고 범위를 합의</li></ul></div>
+<li><a href="#aman">AMAN</a> · 고객사 DX팀에 설계안을 피칭해 승인, 성과 보고회 진행. 할 수 없는 검사는 처음부터 밝히고 범위 합의</li></ul></div>
 </div>
 </div></section>
 
@@ -352,7 +352,7 @@ dialog li small{display:block;color:var(--mute);font-size:13px}
 <h3>원클릭 생성 파이프라인</h3>
 <ul class="l">
 <li>여러 AI 모델을 단계로 엮고, 주 모델이 막히면 폴백 모델로 넘어가도록 설계</li>
-<li>생성을 시작하면 크레딧을 최대 3시간 예약하고, 끝나면 크레딧 소비를 확정합니다. 소비 확정이 실패해도 3번 재시도하며, 실패 이력을 남겨 추적합니다.</li>
+<li>생성 시작 시 크레딧을 최대 3시간 예약하고 완료 시 소비 확정, 확정 실패 시 3번 재시도하고 실패 이력을 남겨 추적</li>
 <li>어린이 그림 입력 가드레일 ArtiSentinel: 판단이 서지 않으면 통과시키지 않고 다시 요청, 내부 오류 시 차단</li>
 <li>아이 그림과 원문은 저장하지 않고 판정 결과만 기록</li>
 <li>판단 모델 Laya처럼 새 기술은 도입 전에 실제 업무에서 쓸 수 있는지 반드시 검증</li>
@@ -403,13 +403,13 @@ dialog li small{display:block;color:var(--mute);font-size:13px}
 <span class="k-h">처음 정의가 틀렸던 지점</span>
 <h3>검색 단위를 다시 정했습니다</h3>
 <div class="redef">
-<div><small>처음 생각</small>문서를 문단으로 잘라 비슷한 내용을 검색하면 된다</div>
-<div><small>발견</small>테스트에서 관련 없는 문서가 진짜 근거보다 위로 올라옴</div>
+<div><small>처음 생각</small>문서를 문단으로 잘라 비슷한 내용을 검색하면 충분</div>
+<div><small>발견</small>테스트에서 관련 없는 문서가 진짜 근거보다 위에 검색됨</div>
 <div><small>다시 정의</small>문제는 검색 단위와 근거 판정. 문서를 검증 가능한 사실(Claim) 단위로 재구성</div>
 </div>
 <ul class="l">
 <li>초기 실험에서 표본 40건의 원문 일치율 91%를 확인하고, 원문 근거가 없는 Claim은 제거</li>
-<li>최종적으로 Claim 971만 개를 적재 (2026.11.30 기준)</li>
+<li>최종 Claim 971만 개 적재 (2026.11.30 기준)</li>
 </ul>
 <span class="k-h gap" style="margin-top:44px">운영하며 추적한 이슈</span>
 <div class="flow" id="f-ak"></div>
@@ -444,12 +444,12 @@ dialog li small{display:block;color:var(--mute);font-size:13px}
 <span class="k-h">처음 정의가 틀렸던 지점</span>
 <h3>고객 하나짜리 시스템이 되지 않게</h3>
 <div class="redef">
-<div><small>처음 생각</small>어린이용 개인화 도슨트를 만든다</div>
+<div><small>처음 생각</small>어린이용 개인화 도슨트 제작</div>
 <div><small>발견</small>그대로 만들면 한 박물관, 한 연령대만을 위한 시스템이 됨</div>
 <div><small>다시 정의</small>관람객 누구나 자기 눈높이로 공간을 즐기도록. 연령대별 콘텐츠로 넓히고, 다른 공간에도 쓸 수 있게 DB를 다시 설계</div>
 </div>
 <ul class="l">
-<li>서비스 로직은 공통으로, 공간마다 다른 이미지·3D 오브젝트·콘텐츠 구성은 설정과 리소스를 추가하는 것만으로</li>
+<li>서비스 로직은 공통으로, 공간마다 다른 이미지·3D 오브젝트·콘텐츠 구성은 설정과 리소스 추가만으로 대응</li>
 <li>백엔드와 AI 서버는 메시지 큐로 비동기 연결</li>
 </ul>
 </div>
@@ -495,9 +495,9 @@ dialog li small{display:block;color:var(--mute);font-size:13px}
 <span class="k-h">처음 정의가 틀렸던 지점</span>
 <h3>현장에 가서야 보인 것</h3>
 <div class="redef">
-<div><small>처음 생각</small>조립 검수 휴먼에러를 줄이는 모델 하나</div>
+<div><small>처음 생각</small>조립 검수 휴먼에러를 줄이는 모델 하나면 충분</div>
 <div><small>발견</small>좁은 부품 간격, 다른 촬영 각도와 조명. 실수는 판정보다 검수지 찾기·대조 과정에서도 생김</div>
-<div><small>다시 정의</small>검수 절차 전체를 하나의 시스템으로</div>
+<div><small>다시 정의</small>검수 절차 전체를 하나의 시스템으로 설계</div>
 </div>
 <h3 class="gap">작업자의 눈과 손을 덜어주는 설계</h3>
 <div class="flow" id="f-aman"></div>
