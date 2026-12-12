@@ -105,17 +105,19 @@ a.tile:hover,a.tile:focus-visible{border-color:var(--blue);transform:translateY(
 .tags span{font-size:13.5px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
 .tags span.c{border-color:var(--blue);color:var(--blue)}
 .bdg{display:grid;gap:10px}
-.b{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 18px;transition:border-color .5s,background .5s}
-.b .ck{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;transition:background .5s,border-color .5s}
-.b .ck svg{width:16px;height:16px;stroke:var(--line);transition:stroke .5s}
-.b.got .ck{background:var(--blue);border-color:var(--blue)}
-.b.got .ck svg{stroke:#fff}
+.b{position:relative;display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 20px 16px 22px;overflow:hidden;transition:border-color .6s}
+.b::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--blue);transform:scaleY(0);transform-origin:top;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.b.got::before{transform:none}
+.b .ck{width:22px;height:22px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:border-color .6s}
+.b .ck svg{width:12px;height:12px;stroke:var(--blue);stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .6s .2s ease-out}
+.b.got .ck{border-color:var(--blue)}
+.b.got .ck svg{stroke-dashoffset:0}
 .b h4{font-size:16px;font-weight:700;letter-spacing:-.01em;line-height:1.4}
 .b p{font-size:14px;color:var(--mute);line-height:1.5;margin-top:2px}
 .b .num{font-size:20px;color:var(--blue);text-align:right;white-space:nowrap}
 .js .b:not(.got) h4,.js .b:not(.got) .num{opacity:.45}
 @media(max-width:880px){.ph{grid-template-columns:1fr}}
-@media(max-width:420px){.b{grid-template-columns:36px minmax(0,1fr)}.b .num{grid-column:2;text-align:left}}
+@media(max-width:420px){.b{grid-template-columns:22px minmax(0,1fr)}.b .num{grid-column:2;text-align:left}}
 
 .pb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);margin-top:clamp(48px,6vw,80px)}
 .pb h3{font-size:clamp(19px,1.8vw,22px);font-weight:700;letter-spacing:-.02em;margin-bottom:18px}
@@ -226,8 +228,8 @@ footer small{display:block;margin-top:36px;color:#8fa3c9;font-size:14px}
 
 .toast{position:fixed;right:18px;bottom:18px;z-index:30;display:flex;gap:12px;align-items:center;padding:14px 18px;border-radius:14px;background:var(--card);border:1px solid var(--line);box-shadow:0 18px 50px light-dark(#0b1d3f26,#000a);transform:translateY(150%);transition:transform .45s cubic-bezier(.2,1.2,.4,1);max-width:min(380px,calc(100vw - 36px))}
 .toast.on{transform:none}
-.toast .ck{flex:none;width:34px;height:34px;border-radius:50%;background:var(--blue);display:grid;place-items:center}
-.toast .ck svg{width:16px;height:16px;stroke:#fff}
+.toast .ck{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--blue);display:grid;place-items:center}
+.toast .ck svg{width:13px;height:13px;stroke:var(--blue)}
 .toast small{display:block;color:var(--blue);font-size:12.5px;font-weight:600}
 .toast b{font-size:15px;font-weight:600}
 dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:0;width:min(580px,calc(100vw - 32px));max-height:82vh}
@@ -272,7 +274,7 @@ dialog li small{display:block;color:var(--mute);font-size:13px}
 <dt>소속</dt><dd>(주)아티젠스페이스 · 2025.07 ~</dd>
 <dt>오너십</dt><dd>회사 프로덕트 7개 중 5개 설계·개발<div class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div></dd>
 <dt>현장</dt><dd>공공기관 · 제조기업 · 박물관 · 학교와 도서관</dd>
-<dt>주력</dt><dd>백엔드 · AI 파이프라인 · RAG/KG · 데이터 연동</dd>
+<dt>주력</dt><dd>MSA 백엔드 · AI 파이프라인 · RAG/KG · 데이터 연동</dd>
 </dl>
 </aside>
 </div>
@@ -299,7 +301,7 @@ dialog li small{display:block;color:var(--mute);font-size:13px}
 <div><h3><span>01</span>현장에서 문제를 다시 정의합니다</h3><ul>
 <li><b>AMAN 솔루션</b> · “검수 휴먼에러를 줄이는 모델” 요청을 현장 확인 후 검수 절차 전체의 문제로 재정의 <a href="#aman">→</a></li>
 <li><b>ArtiKnowledge</b> · “문단으로 잘라 검색하면 된다”는 가정이 틀린 것을 테스트로 확인하고 근거 단위(Claim)로 재설계 <a href="#artiknowledge">→</a></li>
-<li><b>말랑도슨트</b> · 어린이용 도슨트 요구를 연령대별 콘텐츠로 넓혀 다른 공간에도 쓰이게 설계 <a href="#docent">→</a></li></ul></div>
+<li><b>말랑도슨트</b> · 어린이용 도슨트 요구를, 관람객 누구나 자기 눈높이로 공간을 즐기는 경험으로 재정의 <a href="#docent">→</a></li></ul></div>
 <div><h3><span>02</span>고객의 제약 안에서 AI 시스템을 설계합니다</h3><ul>
 <li><b>ArtiKnowledge</b> · 외부 AI API 금지, GPU 1대라는 조건에서 DB·백엔드·AI를 모두 올리고 합의한 검수 기준 전 항목 통과</li>
 <li><b>AMAN 솔루션</b> · 공장 안에서만 도는 온프레미스 환경, 공장마다 다른 조명과 촬영 각도를 전제로 설계</li></ul></div>
@@ -440,7 +442,7 @@ dialog li small{display:block;color:var(--mute);font-size:13px}
 <div class="redef">
 <div><small>처음 생각</small>어린이용 개인화 도슨트를 만든다</div>
 <div><small>발견</small>그대로 만들면 한 박물관, 한 연령대만을 위한 시스템이 됨</div>
-<div><small>다시 정의</small>연령대별 콘텐츠 묶음으로 넓히고, 다른 공간에도 쓸 수 있게 DB를 다시 설계</div>
+<div><small>다시 정의</small>관람객 누구나 자기 눈높이로 공간을 즐기도록. 연령대별 콘텐츠로 넓히고, 다른 공간에도 쓸 수 있게 DB를 다시 설계</div>
 </div>
 <ul class="l">
 <li>서비스 로직은 공통으로, 공간마다 다른 이미지·3D 오브젝트·콘텐츠 구성은 설정과 리소스를 추가하는 것만으로</li>
@@ -536,13 +538,13 @@ dialog li small{display:block;color:var(--mute);font-size:13px}
 <div class="cta" style="margin-top:0"><a class="btn pri" href="https://github.com/thetjswo">GitHub ↗</a><a class="btn" href="https://www.linkedin.com/in/seonjae-lee-b18b93299/">LinkedIn ↗</a></div>
 </div></footer>
 
-<div class="toast" id="toast" role="status" aria-live="polite"><div class="ck"><svg viewBox="0 0 24 24" fill="none" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg></div><div><small>핵심 성과</small><b id="toastT"></b></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"><div class="ck"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg></div><div><small>핵심 성과</small><b id="toastT"></b></div></div>
 <dialog id="achD"><div class="hd"><b>핵심 성과</b><button type="button" id="achX" aria-label="닫기">×</button></div><div id="achL"></div></dialog>
 <script>
 {
 document.documentElement.classList.add('js');
 const $=id=>document.getElementById(id);
-const CK='<svg viewBox="0 0 24 24" fill="none" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg>';
+const CK='<svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg>';
 
 const prods=[
 ["01","bookar.ai","운영 중","종이책을 AR, 오디오북, 번역, 퀴즈, 노래 콘텐츠로 소비할 수 있는 서비스","#bookar"],
@@ -556,6 +558,7 @@ const B={
 "bookar.ai":[
 ["4개국 8개 기관 도입","한국·인도·인도네시아·베트남의 학교·도서관·청소년 기관","8곳"],
 ["공인시험 개발목표 전 항목 초과 달성","페이지당 생성 3.16분(목표 10분), OCR 정확도 100%(목표 99%), AR 증강 지연 1.04초(목표 2초)","3/3"],
+["MSA 아키텍처 설계","백엔드 서비스와 AI 생성 워커를 분리하고 큐로 연결","MSA"],
 ["원클릭 콘텐츠 생성 파이프라인 개발","운영 기준 생성 성공률 96%, 책 한 페이지 평균 약 2분 37초","96%"],
 ["회사 개발 컨벤션 구축","bookar.ai를 기준으로 팀 전체가 따르는 개발 규칙 정립","표준"],
 ["어린이 그림 입력 가드레일 구축","ArtiSentinel, 규칙 40개·패턴 81개·5개 언어","5개 언어"],
@@ -566,11 +569,12 @@ const B={
 ["성능 시험 무오류 통과","질문 4,418건, 동시 30명 P95 25.26초(기준 30초)","0%"],
 ["API·보안 검수 전 항목 통과","API 110건, 권한·보안 65건","FAIL 0"],
 ["문서 지식화 파이프라인 구축","게시글 약 35,000건·첨부 문서 약 33,000건에서 Claim 971만 개 추출 (2026.11.30 기준)","971만 개"],
-["7개 서비스 MSA 설계","질의응답·답변 생성·문서·지식화·수집·사용자·관리자 화면 분리","7개"]],
+["MSA 아키텍처 설계","질의응답·답변 생성·문서·지식화·수집·사용자·관리자 화면, 7개 서비스로 분리","7개"]],
 "나만의 AI 말랑도슨트":[
 ["초개인화 AI 도슨트 SaaS 설계","연령대별 콘텐츠를 관람 동선에 따라 소비","9가지"],
+["MSA 아키텍처 설계","백엔드와 AI 서버를 분리하고 메시지 큐로 비동기 연결","MSA"],
 ["운영 첫 달 이용자 확보","박물관 1곳, 1개월","671명"],
-["요구를 연령대별 콘텐츠로 재정의","어린이용 한 가지에서 여러 연령대·공간으로","재정의"]],
+["관람객 누구나 공간을 즐기도록 재정의","어린이만이 아니라 관람객마다 자기 눈높이로 공간을 즐기는 경험으로","전 연령"]],
 "AMAN 솔루션":[
 ["프로젝트 설계안 고객사 피칭·승인","검수 절차 전체를 하나의 시스템으로","승인"],
 ["성과 보고회 진행","고객사 대상 결과 보고","보고회"],
