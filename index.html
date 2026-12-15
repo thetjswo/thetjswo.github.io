@@ -273,6 +273,12 @@ ul.l li{padding:14px 0;border-bottom:1px solid var(--line);font-size:15.5px}
 .js .arch .nd,.js .arch .ln,.js .arch .db span{opacity:0;transform:translateY(10px)}
 .js .arch.in .nd,.js .arch.in .ln,.js .arch.in .db span{opacity:1;transform:none;transition:opacity .6s ease var(--d,0s),transform .6s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
 .js .arch.in .nd:hover{transform:translateY(-3px);transition-delay:0s}
+.arch .nd span[data-f]{cursor:default;outline:none;transition:opacity .2s ease,background-color .2s ease,border-color .2s ease,box-shadow .2s ease}
+.arch.hl .nd span{opacity:.35}
+.arch.hl .nd span.on{opacity:1;border-color:var(--blue);background:color-mix(in srgb,var(--blue) 12%,var(--card));box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 16%,transparent)}
+.arch.hl .nd.ai span.on{background:rgba(255,255,255,.24);border-color:rgba(255,255,255,.75);box-shadow:0 0 0 3px rgba(255,255,255,.14)}
+.arch.hl .ln path.f{animation-duration:.6s}
+@media print{.arch .nd span{opacity:1!important;box-shadow:none!important}}
 @media(prefers-reduced-motion:reduce){.js .arch .nd,.js .arch .ln,.js .arch .db span{opacity:1;transform:none}.ln path.f,.nd.ai{animation:none}}
 @media(max-width:900px){.dg,.zr{flex-direction:column;align-items:stretch}.nd.us{flex:auto}.ln{width:auto;height:30px}.ln svg{transform:rotate(90deg)}}
 
@@ -787,40 +793,42 @@ const IC={us:'<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"/
 const DB='<svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>';
 const LN='<i class="ln" aria-hidden="true"><svg viewBox="0 0 30 12"><path class="f" d="M6 6h18"/><path d="M22 2l5 4-5 4M8 2 3 6l5 4"/></svg></i>';
 const A={
-bookar:{env:"클라우드",cnt:"16개 서비스",us:["웹","앱","운영자 CMS"],
+bookar:{f:{"AR":"ar","AR 큐":"ar","AR 생성":"ar","번역 · 음성":"tr au","번역 큐":"tr","번역 생성":"tr","오디오북 큐":"au","오디오북 생성":"au","퀴즈 · 노래":"qz sg","퀴즈 큐":"qz","퀴즈 생성":"qz","노래 큐":"sg","노래 생성":"sg"},env:"클라우드",cnt:"16개 서비스",us:["웹","앱","운영자 CMS"],
  be:[["게이트웨이","업로드","AR","번역 · 음성","퀴즈 · 노래","사용자","결제","관리자"]],
- q:[["생성 단계별 작업 큐"],"페이지 분석부터 AR·오디오북·노래 생성까지 단계마다 분리"],
+ q:[["AR 큐","오디오북 큐","번역 큐","퀴즈 큐","노래 큐"],"생성 기능별로 분리"],
  ai:[["AR 생성","오디오북 생성","번역 생성","퀴즈 생성","노래 생성"]],
  st:["관계형 DB","오브젝트 스토리지"],
  why:"<b>AI 생성은 오래 걸리고 실패할 수 있어서</b> BE 서버는 생성 요청을 큐에 넣고 바로 응답하며, 생성 단계마다 AI 서버를 나눠 실패한 단계만 다시 실행"},
-artiknowledge:{env:"온프레미스 · GPU 서버 1대",cnt:"7개 서비스",us:["포털 챗봇 화면","관리자 웹"],
+artiknowledge:{f:{"질의응답 처리":"qa","관계 탐색":"qa","검색":"qa","재정렬":"qa","LLM 답변":"qa","문서 관리":"dc","원천 DB 문서 수집":"dc","원문 추출 · OCR":"dc","Claim · 관계 추출":"dc","임베딩":"dc"},env:"온프레미스 · GPU 서버 1대",cnt:"7개 서비스",us:["포털 챗봇 화면","관리자 웹"],
  be:[["게이트웨이","질의응답 처리","관계 탐색","사용자 · 설정 관리","문서 관리","원천 DB 문서 수집"],"관계 탐색은 RDB에 저장된 지식그래프로, 문서는 기관 원천 DB 2곳에서 자동 수집"],
  ai:[[{g:"답변 생성",c:["검색","재정렬","LLM 답변"]},{g:"문서 지식화",c:["원문 추출 · OCR","Claim · 관계 추출","임베딩"]}],"모든 모델을 서버 안에서 실행"],
  st:["관계형 DB · 지식그래프","벡터 DB","파일 시스템"],
  why:"<b>문서가 밖으로 나가지 않도록</b> 모델까지 서버 한 대 안에 두고, 질의응답 흐름과 문서 지식화 흐름을 분리해 대량 적재와 답변이 서로를 막지 않게 설계"},
-docent:{env:"현장 키오스크 + 클라우드",cnt:"13개 서비스",us:["관람객 키오스크","모바일","관리자 웹"],
+docent:{f:{"도슨트":"dc","도슨트 큐":"dc","사용자 얼굴 기반 초개인화 도슨트 생성":"dc","관람 동선":"rt","동선 큐":"rt","에이전트 기반 동선 계산 · 추천":"rt","AR · TTS 콘텐츠":"ct","콘텐츠 큐":"ct","연령 맞춤 콘텐츠 생성":"ct","AI 게이트웨이":"dc rt ct"},env:"현장 키오스크 + 클라우드",cnt:"13개 서비스",us:["관람객 키오스크","모바일","관리자 웹"],
  be:[["게이트웨이","도슨트","관람 동선","AR · TTS 콘텐츠","시나리오 진행","사용자 · QR 인증","관리자"]],
  q:[["도슨트 큐","동선 큐","콘텐츠 큐"],"기능별로 분리"],
  ai:[["사용자 얼굴 기반 초개인화 도슨트 생성","에이전트 기반 동선 계산 · 추천","연령 맞춤 콘텐츠 생성","AI 게이트웨이"],"언어·이미지·영상·3D·음성 모델 호출을 게이트웨이 한곳에서 관리"],
  st:["관계형 DB","오브젝트 스토리지"],
  why:"<b>들어오는 요청과 나가는 AI 호출을 게이트웨이로 각각 모아</b> 모델을 바꿔도 서비스 코드는 그대로, 기능별 큐로 한 기능에 요청이 몰려도 다른 기능에 번지지 않게 설계"},
-aman:{env:"온프레미스 · 작업장 내부망",cnt:"7개 서비스",us:["작업자 검수 앱","관리자 웹"],
+aman:{f:{"조립 공정 검사":"as","작업 공정 검사":"wk","검사 종류별 큐":"as wk","객체 탐지 · OCR":"as wk","부품 분류 · 이상탐지":"as wk"},env:"온프레미스 · 작업장 내부망",cnt:"7개 서비스",us:["작업자 검수 앱","관리자 웹"],
  be:[["조립 공정 검사","작업 공정 검사","사용자 · 인증","관리자"]],
  q:[["검사 종류별 큐"],"검출 · 검증 · 분류 · 이상 판정"],
  ai:[["객체 탐지 · OCR","부품 분류 · 이상탐지"],"전처리 → 추론 → 후처리"],
  st:["이미지 저장소","DB (로그 · 이력 · 진행 상태)"],
  why:"<b>작업장 내부망 안에서만</b> 동작하고, 검사 종류별로 서비스와 큐를 나눠 검사 항목을 추가해도 기존 검사에 영향을 주지 않게 설계"},
-costzero:{env:"클라우드",cnt:"11개 서비스",us:["사용자 웹","관리자 웹"],
+costzero:{f:{"기업 분석":"an","분석 보고서 관리":"rp","콘텐츠 관리":"pc","사용자 요청별 큐":"an rp pc","기업 분석 결과 생성":"an","리포트 생성":"rp","팟캐스트 콘텐츠 생성":"pc"},env:"클라우드",cnt:"11개 서비스",us:["사용자 웹","관리자 웹"],
  be:[["게이트웨이","기업 · 공고 데이터 수집","기업 분석","분석 보고서 관리","공고 조회","콘텐츠 관리"]],
  q:[["사용자 요청별 큐"]],
  ai:[["기업 분석 결과 생성","리포트 생성","팟캐스트 콘텐츠 생성"]],
  st:["관계형 DB","오브젝트 스토리지"],
  why:"<b>판정은 규칙이, 해석은 AI가</b> 비용 등급·현금흐름 품질 같은 판정은 정해진 계산 규칙으로 내고, AI는 숫자를 문장으로 풀어 쓰는 역할만 맡겨 같은 데이터에 늘 같은 결론이 나오게 설계"}};
-const it=x=>typeof x==='string'?`<span>${x}</span>`:`<div class="gp"><b>${x.g}</b>${x.c.map(y=>`<span>${y}</span>`).join('')}</div>`;
-const nd=(c,t,d)=>`<div class="nd ${c}"><div class="nh"><svg viewBox="0 0 24 24">${IC[c]}</svg>${t}</div>${d[0].map(it).join('')}${d[1]?`<em>${d[1]}</em>`:''}</div>`;
-Object.entries(A).forEach(([k,a])=>{const inner=[nd('be','BE 서버',a.be),a.q&&nd('q','메시지 큐',a.q),nd('ai','AI 서버',a.ai)].filter(Boolean).join(LN);
+const sp=(x,f)=>`<span${f&&f[x]?` data-f="${f[x]}"`:''}>${x}</span>`;
+const it=(x,f)=>typeof x==='string'?sp(x,f):`<div class="gp"><b>${x.g}</b>${x.c.map(y=>sp(y,f)).join('')}</div>`;
+const nd=(c,t,d,f)=>`<div class="nd ${c}"><div class="nh"><svg viewBox="0 0 24 24">${IC[c]}</svg>${t}</div>${d[0].map(x=>it(x,f)).join('')}${d[1]?`<em>${d[1]}</em>`:''}</div>`;
+Object.entries(A).forEach(([k,a])=>{const inner=[nd('be','BE 서버',a.be,a.f),a.q&&nd('q','메시지 큐',a.q,a.f),nd('ai','AI 서버',a.ai,a.f)].filter(Boolean).join(LN);
 $('a-'+k).innerHTML=`<div class="ah"><b>아키텍처</b><div class="pl">${a.cnt?`<span class="k">${a.cnt}</span>`:''}</div></div><div class="dg">${nd('us','사용자',[a.us])}${LN}<div class="zone">${a.env?`<span class="zl">${a.env}</span>`:''}<div class="zr">${inner}</div>${a.st?`<div class="db">${a.st.map(x=>`<span>${DB}${x}</span>`).join('')}</div>`:''}</div></div>${a.why?`<p class="why">${a.why}</p>`:''}`});
 document.querySelectorAll('.arch').forEach(f=>{[...f.querySelectorAll('.nd,.ln,.db span')].forEach((e,i)=>e.style.setProperty('--d',(i*0.07)+'s'))});
+document.querySelectorAll('.arch').forEach(fg=>{const ss=[...fg.querySelectorAll('span[data-f]')];const off=()=>{fg.classList.remove('hl');ss.forEach(o=>o.classList.remove('on'))};ss.forEach(s=>{const ids=s.dataset.f.split(' ');const on=()=>{fg.classList.add('hl');ss.forEach(o=>o.classList.toggle('on',o.dataset.f.split(' ').some(i=>ids.includes(i))))};s.tabIndex=0;s.addEventListener('mouseenter',on);s.addEventListener('focus',on);s.addEventListener('mouseleave',off);s.addEventListener('blur',off)})});
 const aio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');aio.unobserve(e.target)}}),{threshold:.2});
 document.querySelectorAll('.arch').forEach(f=>aio.observe(f));
 /* key outcomes */
