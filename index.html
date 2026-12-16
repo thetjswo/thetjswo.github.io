@@ -363,30 +363,30 @@ dialog li small{display:block;color:var(--mute);font-size:13px}
 <h2 class="h2">어떤 경험을 확인하고 싶으세요?</h2>
 <p class="lead">질문을 고르면 프로젝트 소개를 거치지 않고 발견, 대응, 결과를 바로 보여드립니다.</p>
 <div class="ask">
-<div data-p="aman" data-a="aman-redef"><small>01 · AMAN</small><h3>고객의 요청이 실제 문제와 달랐을 때</h3>
+<div data-p="aman" data-a="aman-redef"><small>AMAN</small><h3>고객의 요청이 실제 문제와 달랐을 때</h3>
 <dl>
 <dt>발견</dt><dd>요청은 검수 휴먼에러를 줄이는 AI 모델. 현장에서는 40페이지 종이 검수 문서에서 물품 페이지를 찾고, 작은 부품의 개수와 위치를 눈으로 확인하는 절차 전체가 문제</dd>
 <dt>대응</dt><dd>물품을 찍으면 검수 문서의 해당 페이지를 띄우고, 부품 체결부를 찍으면 비전 모델이 개수를 세어 검수 완료를 표시하는 시스템으로 제안. 기존 클라우드 비전 서비스를 쓰자는 의견에는 공정 환경에 맞춘 모델 직접 학습이 DX 성공 가능성이 높다고 설득</dd>
 <dt>결과</dt><dd>패널 1개 검수 시간 10분 이상 → 1분 내외(고객사 담당자 기준). 고객사 DX팀 피칭·승인, 성과 보고회 진행, 조립 부품 검출 mAP50 0.807 → 0.963</dd>
-</dl><a href="#aman-redef">근거 위치로 →</a></div>
-<div data-p="bookar" data-a="bookar-ops"><small>02 · bookar.ai</small><h3>외부 벤더 종속성 문제로부터 서비스를 지킨 방법</h3>
+</dl><a href="#aman-redef">근거 위치로 보기</a></div>
+<div data-p="bookar" data-a="bookar-ops"><small>bookar.ai</small><h3>외부 벤더 종속성 문제로부터 서비스를 지킨 방법</h3>
 <dl>
 <dt>발견</dt><dd>읽어주기가 가끔 멈추는 불편을 추적하다, 설정 오류로 한 번도 작동하지 않던 음성 폴백을 운영 중 발견</dd>
 <dt>대응</dt><dd>폴백 수정, 모델별 프롬프트를 맞춰 벤더가 바뀌어도 결과물 유지. 실패한 단계부터 다시 실행하고 완료된 페이지는 유지, 크레딧은 예약 후 완료 시 확정</dd>
 <dt>결과</dt><dd>특정 벤더의 정책이 바뀌어도 운영 서버가 멈추지 않는 구조, 운영 생성 성공률 96%(나머지 4%는 벤더 쿼터 등 외부 요인)</dd>
-</dl><a href="#bookar-ops">근거 위치로 →</a></div>
-<div data-p="artiknowledge" data-a="artiknowledge-how"><small>03 · ArtiKnowledge</small><h3>데이터가 밖으로 나갈 수 없는 환경에서 도입한 방법</h3>
+</dl><a href="#bookar-ops">근거 위치로 보기</a></div>
+<div data-p="artiknowledge" data-a="artiknowledge-how"><small>ArtiKnowledge</small><h3>데이터가 밖으로 나갈 수 없는 환경에서 도입한 방법</h3>
 <dl>
 <dt>발견</dt><dd>내부 문서의 외부 유출 금지, GPU 서버 1대. 직원은 포털에서 문서를 직접 찾고 있었음</dd>
 <dt>대응</dt><dd>모델까지 서버 안에 두고 질의응답과 문서 지식화 흐름을 분리. 고객 요청에 따라 모든 삭제를 하드 삭제로 처리하고, 익숙한 문단 청킹 대신 근거 단위(Claim) 적재를 유사도 문제와 문맥 끊김을 근거로 설득</dd>
 <dt>결과</dt><dd>포털에서 찾던 문서를 질문 하나로. 30명 동시 사용에서 답변 시작 0.25초 이내, P95 25.26초, 질문 4,418건 오류 0건, 정량평가 전 지표 합격 기준 통과</dd>
-</dl><a href="#artiknowledge-how">근거 위치로 →</a></div>
-<div data-p="artiknowledge" data-a="costzero-how"><small>04 · ArtiKnowledge → CostzeroAI</small><h3>한 고객의 구축 경험을 다음 고객에 재사용한 방법</h3>
+</dl><a href="#artiknowledge-how">근거 위치로 보기</a></div>
+<div data-p="artiknowledge" data-a="costzero-how"><small>ArtiKnowledge → CostzeroAI</small><h3>한 고객의 구축 경험을 다음 고객에 재사용한 방법</h3>
 <dl>
 <dt>출발점</dt><dd>공공기관용으로 만든 문서 지식화·검색·답변 엔진</dd>
 <dt>대응</dt><dd>프롬프트·멀티턴·모델 선택은 DB에 두고 배포 없이 변경. 같은 엔진을 CostzeroAI 챗봇과 이 포트폴리오 챗봇에 사용</dd>
 <dt>결과</dt><dd>새 고객 요청에 검증된 자체 챗봇 엔진을 붙이자고 제안할 수 있게 됨</dd>
-</dl><a href="#costzero-how">근거 위치로 →</a></div>
+</dl><a href="#costzero-how">근거 위치로 보기</a></div>
 </div>
 </div></section>
 
