@@ -1,0 +1,96 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>예비 경로는 장애가 나기 전에 불러 봐야 한다 · 이선재</title><meta name="description" content="폴백을 만들어 두었는데 정작 필요할 때 동작하지 않는 이유와 확인하는 방법">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Noto+Serif+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../../assets/style.css"><link rel="alternate" type="application/rss+xml" title="이선재 · 노트와 기록" href="../../feed.xml"></head><body>
+<div id="prog" aria-hidden="true"></div><header><div class="wide"><div class="top"><span class="lbl">Notes <i>&amp; Records</i></span><span class="lbl r">AI · Backend · Field</span></div><div class="bar"><a class="brand" href="../../">Lee <i>Seonjae</i></a><nav><a href="../../notes/">설계 노트</a><a href="../../log/">빌드 로그</a><a href="../../demos/" class="on">데모와 코드</a><a href="../../bench/">벤치마크</a><a href="../../field/">현장 기록</a><a href="../../about/">소개</a></nav></div></div></header>
+<main><div class="w"><a class="back" href="../">데모와 코드</a><div class="meta"><span>작업 2026.08.04</span><span class="read">2분 분량</span></div><h1>예비 경로는 장애가 나기 전에 불러 봐야 한다</h1><p class="lead">폴백을 만들어 두었는데 정작 필요할 때 동작하지 않는 이유와 확인하는 방법</p><div class="toc" role="navigation" aria-label="목차"><a href="#s1">평소에는 모두 정상으로 보인다</a><a href="#s2">조용히 건너뛰는 코드</a><a href="#s3">건너뛴 것도 기록하기</a><a href="#s4">멀쩡할 때 예비 경로를 불러 보기</a><a href="#s5">실제로 쓸 때 정할 것</a><a href="#s6">정리</a></div><article><p>외부 서비스가 멈출 때를 대비해 예비 경로를 둡니다. 첫 번째가 실패하면 두 번째를, 그것도 안 되면 세 번째를 부릅니다. 이런 구조를 폴백이라고 합니다. 문제는 예비 경로가 고장 나 있어도 평소에는 알 방법이 없다는 것입니다.</p>
+<h2 id="s1">평소에는 모두 정상으로 보인다</h2>
+<p>번역 서비스 세 곳을 순서대로 부르는 예제를 만들었습니다. 실제 서비스를 부르지 않는 가짜 경로이고, 예비 경로 두 곳에 일부러 문제를 넣었습니다.</p>
+<ul>
+<li><strong>예비1</strong>에는 일본어 설정이 빠져 있습니다.</li>
+<li><strong>예비2</strong>는 인증이 만료됐습니다.</li>
+</ul>
+<p>첫 번째 경로가 잘 동작하는 동안에는 모든 요청이 성공합니다. 예비 경로는 불린 적이 없으니 오류 기록도 없습니다. 오류가 없다는 것이 정상이라는 뜻은 아닙니다.</p>
+<h2 id="s2">조용히 건너뛰는 코드</h2>
+<p>흔히 이렇게 작성합니다.</p>
+<pre><code class="language-python">for route in self.routes:
+    if lang not in route.langs:
+        continue  # 건너뛴 사실이 어디에도 남지 않는다
+    try:
+        return route(text, lang)
+    except Unavailable:
+        continue
+raise Unavailable(&quot;모든 경로 실패&quot;)
+</code></pre>
+<p>이 코드에서는 예비 경로를 불렀는데 실패한 것과, 아예 부르지 않은 것을 구분할 수 없습니다. 둘은 고치는 방법이 다릅니다. 앞의 것은 상대 서비스나 인증을 봐야 하고, 뒤의 것은 우리 설정을 채워야 합니다.</p>
+<h2 id="s3">건너뛴 것도 기록하기</h2>
+<p>경로마다 성공, 실패, 건너뜀을 이유와 함께 남기도록 바꿨습니다. 그다음 첫 번째 경로를 멈추고 일본어 번역을 요청했습니다.</p>
+<table>
+<thead>
+<tr>
+<th>경로</th>
+<th>결과</th>
+<th>이유</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>기본</td>
+<td>실패</td>
+<td>응답 없음</td>
+</tr>
+<tr>
+<td>예비1</td>
+<td>건너뜀</td>
+<td>일본어 설정 없음</td>
+</tr>
+<tr>
+<td>예비2</td>
+<td>실패</td>
+<td>인증 만료</td>
+</tr>
+</tbody>
+</table>
+<p>처음 코드는 같은 상황에서 “모든 경로 실패”만 알려 줬습니다. 기록을 남기면 원인을 찾는 시간은 줄어듭니다. 하지만 이미 장애가 난 뒤라는 점은 같습니다.</p>
+<h2 id="s4">멀쩡할 때 예비 경로를 불러 보기</h2>
+<p>그래서 점검이 따로 필요합니다. 순서대로 부르다 성공하면 멈추는 것이 아니라, 모든 경로를 언어마다 한 번씩 직접 부릅니다.</p>
+<table>
+<thead>
+<tr>
+<th>경로</th>
+<th>영어</th>
+<th>일본어</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>기본</td>
+<td>정상</td>
+<td>정상</td>
+</tr>
+<tr>
+<td>예비1</td>
+<td>정상</td>
+<td>설정 없음</td>
+</tr>
+<tr>
+<td>예비2</td>
+<td>인증 만료</td>
+<td>인증 만료</td>
+</tr>
+</tbody>
+</table>
+<p>첫 번째 경로가 멀쩡할 때 이미 문제 세 칸이 드러납니다. 영어만 점검했다면 예비1은 정상으로 보였을 것입니다. 경로만이 아니라 실제로 쓰는 조건까지 나눠서 확인해야 합니다.</p>
+<h2 id="s5">실제로 쓸 때 정할 것</h2>
+<ul>
+<li><strong>점검 주기.</strong> 부를 때마다 비용이 드는 서비스라면 짧은 입력으로 하루 한 번처럼 정해 둡니다. 설정을 바꾼 직후에도 한 번 돌립니다.</li>
+<li><strong>알림.</strong> 예비 경로의 고장은 당장 장애가 아니어서 미루기 쉽습니다. 누가 언제까지 고칠지 정해 둡니다.</li>
+<li><strong>결과의 품질.</strong> 응답이 왔다고 쓸 만한 결과인 것은 아닙니다. 이 예제는 부를 수 있는지만 확인합니다.</li>
+<li><strong>전환에 걸리는 시간.</strong> 첫 번째 경로가 실패로 끝나지 않고 오래 기다리게만 할 수도 있습니다. 제한 시간을 두지 않으면 예비 경로까지 가지 못합니다.</li>
+</ul>
+<h2 id="s6">정리</h2>
+<p>예비 경로는 만들어 둔 것과 동작하는 것이 다릅니다. 건너뛴 이유를 기록하고, 멀쩡할 때 모든 경로를 직접 불러 보면 그 차이를 장애가 나기 전에 알 수 있습니다.</p></article><div class="pn"><span></span><a class="nx" href="../silent-default/"><small>다음 글</small><b>오류 없이 사라지는 값: 기본값이 숨기는 연결 문제</b></a></div></div></main>
+<footer><div class="wide"><div><span>이선재 · AI와 백엔드를 함께 다루는 엔지니어</span><span><a href="../../about/">소개</a> · <a href="../../feed.xml">RSS</a> · <a href="https://github.com/thetjswo">GitHub</a></span></div></div></footer>
+<span id="pg" class="lbl" aria-hidden="true"></span><script src="../../assets/site.js" defer></script>
+</body></html>

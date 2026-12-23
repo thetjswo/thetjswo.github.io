@@ -1,0 +1,27 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>디자인은 더하기보다 덜어내기부터 · 이선재</title><meta name="description" content="AI가 만든 화면의 흔한 패턴을 점검하고 눌림 효과를 넣으며 겪은 일">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Noto+Serif+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../../assets/style.css"><link rel="alternate" type="application/rss+xml" title="이선재 · 노트와 기록" href="../../feed.xml"></head><body>
+<div id="prog" aria-hidden="true"></div><header><div class="wide"><div class="top"><span class="lbl">Notes <i>&amp; Records</i></span><span class="lbl r">AI · Backend · Field</span></div><div class="bar"><a class="brand" href="../../">Lee <i>Seonjae</i></a><nav><a href="../../notes/">설계 노트</a><a href="../../log/" class="on">빌드 로그</a><a href="../../demos/">데모와 코드</a><a href="../../bench/">벤치마크</a><a href="../../field/">현장 기록</a><a href="../../about/">소개</a></nav></div></div></header>
+<main><div class="w"><a class="back" href="../">빌드 로그</a><div class="meta"><span>작업 2026.12.16</span><span class="read">1분 분량</span><span class="tag">포트폴리오 CMS</span></div><h1>디자인은 더하기보다 덜어내기부터</h1><p class="lead">AI가 만든 화면의 흔한 패턴을 점검하고 눌림 효과를 넣으며 겪은 일</p><div class="toc" role="navigation" aria-label="목차"><a href="#s1">무엇을 했나</a><a href="#s2">덜어낸 것</a><a href="#s3">더한 것</a><a href="#s4">생각보다 오래 걸린 버그</a><a href="#s5">휴대폰에서 찾은 것</a></div><article><h2 id="s1">무엇을 했나</h2>
+<p>디자인 가이드 몇 가지를 읽고, AI가 만든 화면에서 자주 보이는 패턴을 기준으로 화면을 점검했습니다. 새로 더하기보다 덜어내는 쪽을 먼저 봤습니다.</p>
+<h2 id="s2">덜어낸 것</h2>
+<ul>
+<li>버튼과 링크마다 붙어 있던 화살표</li>
+<li>순서가 없는 내용에 붙은 01, 02 같은 번호</li>
+<li>큰 모니터에서 지나치게 길어지던 첫 화면 높이(상한을 둠)</li>
+<li>섹션 사이의 넓은 빈 공간</li>
+</ul>
+<h2 id="s3">더한 것</h2>
+<ul>
+<li>누르는 순간 살짝 줄어드는 눌림 효과(0.97~0.99배, 160ms)</li>
+<li>짧고 작은 등장 애니메이션, 움직임을 줄이는 설정을 켠 사용자에게는 끔</li>
+</ul>
+<h2 id="s4">생각보다 오래 걸린 버그</h2>
+<p>카드 세 종류만 눌림 효과가 먹지 않았습니다. 등장 애니메이션이 끝나면서 요소에 인라인 스타일로 transform: none을 남겼고, 그게 CSS의 :active 규칙을 이기고 있었습니다. 해당 규칙에만 우선순위를 높여 해결했습니다. 스타일이 적용되지 않을 때는 규칙보다 먼저 실제로 계산된 값을 보는 편이 빠릅니다.</p>
+<h2 id="s5">휴대폰에서 찾은 것</h2>
+<p>오른쪽 아래의 챗봇 버튼이 첫 화면의 질문 카드 제목을 가렸습니다. 첫 화면에는 챗봇으로 가는 링크가 따로 있어서, 버튼은 질문 카드를 지난 뒤에 나타나게 바꿨습니다.</p></article><div class="pn"><a href="../portfolio-04/"><small>이전 글</small><b>보여주고 싶은 순서에서 읽는 사람의 질문으로</b></a><span></span></div></div></main>
+<footer><div class="wide"><div><span>이선재 · AI와 백엔드를 함께 다루는 엔지니어</span><span><a href="../../about/">소개</a> · <a href="../../feed.xml">RSS</a> · <a href="https://github.com/thetjswo">GitHub</a></span></div></div></footer>
+<span id="pg" class="lbl" aria-hidden="true"></span><script src="../../assets/site.js" defer></script>
+</body></html>

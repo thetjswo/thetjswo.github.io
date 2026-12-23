@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Noto+Serif+KR:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="../../assets/style.css"><link rel="alternate" type="application/rss+xml" title="이선재 · 노트와 기록" href="../../feed.xml"></head><body>
-<div id="prog" aria-hidden="true"></div><header><div class="wide"><div class="top"><span class="lbl">Notes <i>&amp; Records</i></span><span class="lbl r">AI · Backend · Field</span></div><div class="bar"><a class="brand" href="../../">Lee <i>Seonjae</i></a><nav><a href="../../notes/" class="on">설계 노트</a><a href="../../demos/">데모와 코드</a><a href="../../bench/">벤치마크</a><a href="../../field/">현장 기록</a><a href="../../about/">소개</a></nav></div></div></header>
+<div id="prog" aria-hidden="true"></div><header><div class="wide"><div class="top"><span class="lbl">Notes <i>&amp; Records</i></span><span class="lbl r">AI · Backend · Field</span></div><div class="bar"><a class="brand" href="../../">Lee <i>Seonjae</i></a><nav><a href="../../notes/" class="on">설계 노트</a><a href="../../log/">빌드 로그</a><a href="../../demos/">데모와 코드</a><a href="../../bench/">벤치마크</a><a href="../../field/">현장 기록</a><a href="../../about/">소개</a></nav></div></div></header>
 <main><div class="w"><a class="back" href="../">설계 노트</a><div class="meta"><span>작업 2026.03</span><span class="read">2분 분량</span></div><h1>장애 범위로 서비스를 나눴고, 그 대가도 치렀다</h1><p class="lead">멈췄을 때 영향을 기준으로 나눈 결정과 늘어난 운영 복잡도</p><div class="toc" role="navigation" aria-label="목차"><a href="#s1">처음 상태</a><a href="#s2">나눈 기준</a><a href="#s3">치른 대가</a><a href="#s4">다시 한다면</a><a href="#s5">정리</a></div><article><p>엉켜 있던 서비스를 다시 설계하면서 기준을 하나로 정했습니다. 한 기능이 멈췄을 때 다른 기능까지 멈추지 않게 나눈다는 것입니다. 이 결정은 장애를 줄였지만, 운영 복잡도라는 대가도 함께 가져왔습니다.</p>
 <h2 id="s1">처음 상태</h2>
 <p>처음 받은 서비스는 모든 기능이 한 프로그램 안에 있었습니다. 기록이 정리되어 있지 않아서, 문제가 생기면 어디서 시작됐는지 찾기 어려웠습니다. 시간이 오래 걸리는 작업 하나가 느려지면 다른 화면까지 함께 느려졌습니다.</p>
@@ -24,7 +24,7 @@
 <li><strong>운영 도구를 함께 준비합니다.</strong> 나누는 순간부터 배포와 추적과 재시작을 자동으로 할 도구가 필요합니다.</li>
 </ul>
 <h2 id="s5">정리</h2>
-<p>서비스를 나누는 기준으로 장애 영향 범위는 좋은 출발점입니다. 다만 나눌 때마다 운영할 것이 늘어난다는 점도 같은 무게로 따져야 합니다. 나누는 것보다 나눈 것을 운영하는 일이 더 오래 갑니다.</p></article><div class="pn"><span></span><a class="nx" href="../prelabel/"><small>다음 글</small><b>라벨링을 줄인 건 이전 차수의 모델이었다</b></a></div></div></main>
+<p>서비스를 나누는 기준으로 장애 영향 범위는 좋은 출발점입니다. 다만 나눌 때마다 운영할 것이 늘어난다는 점도 같은 무게로 따져야 합니다. 나누는 것보다 나눈 것을 운영하는 일이 더 오래 갑니다.</p></article><div class="pn"><span></span><a class="nx" href="../api-fallback/"><small>다음 글</small><b>외부 AI API 하나에 기대는 서비스의 위험과 폴백 설계</b></a></div></div></main>
 <footer><div class="wide"><div><span>이선재 · AI와 백엔드를 함께 다루는 엔지니어</span><span><a href="../../about/">소개</a> · <a href="../../feed.xml">RSS</a> · <a href="https://github.com/thetjswo">GitHub</a></span></div></div></footer>
 <span id="pg" class="lbl" aria-hidden="true"></span><script src="../../assets/site.js" defer></script>
 </body></html>
