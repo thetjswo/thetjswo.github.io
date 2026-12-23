@@ -42,6 +42,10 @@ h2{font:500 22px/1.5 var(--serif);letter-spacing:-.015em;margin:48px 0 12px}
 .sec .hd h2{margin:0 0 8px;font-size:23px}
 .sec .hd p{color:var(--mute);font-size:14px;margin:0 0 14px}
 .sec .hd a{font-size:13.5px;color:var(--mute);text-decoration:none;border-bottom:1px solid var(--line)}.sec .hd a:hover{color:var(--ink);border-color:var(--ink)}
+.topics{margin-top:44px}.topics ol{list-style:none;margin:14px 0 0;padding:0;counter-reset:t}
+.topics li{counter-increment:t;display:grid;grid-template-columns:34px 1fr;padding:12px 0;border-top:1px solid var(--line);transition:padding .35s cubic-bezier(.2,.7,.2,1)}
+.topics li::before{content:counter(t,decimal-leading-zero);font:italic 15px var(--latin);color:var(--mute);grid-row:span 2}
+.topics li:hover{padding-left:6px}.topics b{font:500 16px/1.5 var(--serif)}.topics span{color:var(--mute);font-size:13.5px}
 /* 목록 */
 .list{list-style:none;margin:0;padding:0}
 .list li{border-bottom:1px solid var(--line)}

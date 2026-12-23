@@ -1,0 +1,30 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>찍을 수 없는 항목은 검수 대신 가이드로 합의했다 · 이선재</title><meta name="description" content="비전 검수 도입에서 모델이 아니라 입력을 기준으로 범위를 정한 이유">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Noto+Serif+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../../assets/style.css"><link rel="alternate" type="application/rss+xml" title="이선재 · 노트와 기록" href="../../feed.xml"></head><body>
+<div id="prog" aria-hidden="true"></div><header><div class="wide"><div class="top"><span class="lbl">Notes <i>&amp; Records</i></span><span class="lbl r">AI · Backend · Field</span></div><div class="bar"><a class="brand" href="../../">Lee <i>Seonjae</i></a><nav><a href="../../notes/">설계 노트</a><a href="../../demos/">데모와 코드</a><a href="../../bench/">벤치마크</a><a href="../../field/" class="on">현장 기록</a><a href="../../about/">소개</a></nav></div></div></header>
+<main><div class="w"><a class="back" href="../">현장 기록</a><div class="meta"><span>작업 2026.07</span><span class="read">2분 분량</span></div><h1>찍을 수 없는 항목은 검수 대신 가이드로 합의했다</h1><p class="lead">비전 검수 도입에서 모델이 아니라 입력을 기준으로 범위를 정한 이유</p><div class="toc" role="navigation" aria-label="목차"><a href="#s1">처음 받은 요청</a><a href="#s2">현장에서 먼저 본 것</a><a href="#s3">합의한 것</a><a href="#s4">왜 범위를 줄였나</a><a href="#s5">정리</a></div><article><p>비전 검수를 도입하자는 요청을 받으면, 현장의 모든 검수 항목을 모델로 바꾸고 싶어집니다. 그런데 어떤 항목은 카메라로 안정적으로 찍을 수조차 없습니다. 그런 항목까지 약속하면 프로젝트 전체가 흔들립니다. 그래서 찍을 수 없는 항목은 검수 대신 가이드로 범위를 다시 합의했습니다.</p>
+<h2 id="s1">처음 받은 요청</h2>
+<p>요청은 검수 시간을 줄이고 정확도를 높이는 것이었습니다. 작업자는 두꺼운 종이 검수지에서 해당 물품의 페이지를 찾고, 작은 부품의 개수와 위치를 눈으로 셌습니다. 검수지를 찾는 데도 시간이 걸렸고, 작은 부품은 놓치기 쉬웠습니다.</p>
+<h2 id="s2">현장에서 먼저 본 것</h2>
+<p>현장을 방문해 샘플 사진을 직접 찍어 보고, 적은 양으로 먼저 시험했습니다. 그러자 항목이 세 종류로 나뉘었습니다.</p>
+<ul>
+<li><strong>모델이 잘할 항목.</strong> 정해진 자리에서 찍을 수 있고, 모양이 분명한 부품</li>
+<li><strong>찍는 방법을 바꾸면 될 항목.</strong> 각도나 조명에 따라 보였다 안 보였다 하는 부품</li>
+<li><strong>찍기 어려운 항목.</strong> 다른 부품에 가려지거나 휘어지는 선처럼, 같은 조건으로 반복해서 찍을 수 없는 것</li>
+</ul>
+<h2 id="s3">합의한 것</h2>
+<p>세 번째 항목은 모델로 판정하지 않기로 했습니다. 대신 해당 단계에서 작업자가 확인할 내용을 화면에 보여 주는 검수 가이드로 바꿨습니다. 검수지를 찾아 넘기던 시간은 줄이고, 판정은 사람이 계속 합니다.</p>
+<p>두 번째 항목은 촬영 조건을 먼저 고정하기로 했습니다. 이상을 찾는 모델은 같은 물건을 같은 조건에서 찍어야 정상과 다른 점을 알아챌 수 있습니다. 그래서 카메라 위치와 조명이 매번 같도록 촬영 구조를 따로 설계했습니다. 실제 구조를 만들기 전에 간단한 재료로 목업을 만들어 보여 주면서 설명했습니다.</p>
+<h2 id="s4">왜 범위를 줄였나</h2>
+<ul>
+<li><strong>약속한 정확도를 지킬 수 있어야 합니다.</strong> 찍을 수 없는 항목이 섞이면, 모델이 아니라 입력 때문에 결과가 흔들립니다.</li>
+<li><strong>현장이 받아들일 수 있어야 합니다.</strong> 판정이 자주 틀리는 항목이 하나라도 있으면 작업자는 시스템 전체를 믿지 않게 됩니다.</li>
+<li><strong>나중에 넓힐 수 있습니다.</strong> 가이드로 시작한 항목도 촬영 방법을 찾으면 그때 모델로 바꿀 수 있습니다.</li>
+</ul>
+<h2 id="s5">정리</h2>
+<p>AI 도입 범위는 모델이 할 수 있는 일보다, 입력을 안정적으로 만들 수 있는 일로 정하는 편이 안전합니다. 할 수 없는 항목을 솔직하게 빼고 대안을 함께 제시하면, 줄어든 범위가 오히려 신뢰를 만듭니다.</p></article><div class="pn"><span></span><a class="nx" href="../reset-plan/"><small>다음 글</small><b>마감 한 달 전, 기획을 다시 잡았다</b></a></div></div></main>
+<footer><div class="wide"><div><span>이선재 · AI와 백엔드를 함께 다루는 엔지니어</span><span><a href="../../about/">소개</a> · <a href="../../feed.xml">RSS</a> · <a href="https://github.com/thetjswo">GitHub</a></span></div></div></footer>
+<span id="pg" class="lbl" aria-hidden="true"></span><script src="../../assets/site.js" defer></script>
+</body></html>
